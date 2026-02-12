@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Commander Dashboard</title>
+<meta name="description" content="Portfolio dashboard with projects, research logs and contact channels."/>
+<meta name="robots" content="index,follow"/>
+<meta name="theme-color" content="#367868"/>
+<meta property="og:title" content="Commander Dashboard"/>
+<meta property="og:description" content="Portfolio dashboard with projects, research logs and contact channels."/>
+<meta property="og:type" content="website"/>
+<link rel="icon" href="assets/icons/favicon.svg" type="image/svg+xml"/>
+<link rel="manifest" href="site.webmanifest"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="css/style.css">
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script src="js/tailwind.config.js"></script>
+</head>
+<body class="bg-surface-darker text-white font-display overflow-hidden h-screen flex flex-col selection:bg-primary selection:text-white">
+<!-- Top Navigation / Resource Bar -->
+<header class="h-14 border-b border-[#2d3432] bg-[#131615] flex items-center justify-between px-4 lg:px-6 shrink-0 z-20 shadow-lg relative">
+<div class="flex items-center gap-4">
+<div class="size-8 rounded flex items-center justify-center bg-primary/20 border border-primary text-accent-cyan">
+<span class="material-symbols-outlined">token</span>
+</div>
+<h1 class="hidden md:block text-lg font-bold tracking-widest text-white uppercase">COMMANDER_DASHBOARD</h1>
+</div>
+<!-- Resource Ticker -->
+<div class="flex items-center gap-6 overflow-x-auto no-scrollbar mx-4">
+<div class="flex items-center gap-2 group cursor-help select-none" title="Frontend Framework Proficiency">
+<span class="material-symbols-outlined text-[#F7DF1E] text-xl">bolt</span>
+<span class="text-sm font-bold text-white group-hover:text-[#F7DF1E] transition-colors">2.5K REACT</span>
+</div>
+<div class="flex items-center gap-2 group cursor-help select-none" title="Backend Environment Proficiency">
+<span class="material-symbols-outlined text-accent-red text-xl">diamond</span>
+<span class="text-sm font-bold text-white group-hover:text-accent-red transition-colors">450 NODE</span>
+</div>
+<div class="flex items-center gap-2 group cursor-help select-none" title="Data Science Proficiency">
+<span class="material-symbols-outlined text-[#00D2D2] text-xl">science</span>
+<span class="text-sm font-bold text-white group-hover:text-[#00D2D2] transition-colors">+12 PYTHON</span>
+</div>
+<div class="flex items-center gap-2 group cursor-help select-none" title="Infrastructure Proficiency">
+<span class="material-symbols-outlined text-orange-400 text-xl">settings</span>
+<span class="text-sm font-bold text-white group-hover:text-orange-400 transition-colors">5Y DEVOPS</span>
+</div>
+<div class="flex items-center gap-2 group cursor-help select-none" title="Research Output">
+<span class="material-symbols-outlined text-purple-400 text-xl">psychology</span>
+<span class="text-sm font-bold text-white group-hover:text-purple-400 transition-colors">TOP 5% AI</span>
+</div>
+</div>
+<div class="flex items-center gap-4 text-xs font-mono text-text-muted">
+<div class="hidden lg:block">2200.05.12</div>
+<div class="flex items-center gap-2 px-3 py-1 bg-accent-red/20 border border-accent-red rounded text-accent-red animate-pulse">
+<span class="material-symbols-outlined text-sm">warning</span>
+<span>OPEN TO WORK</span>
+</div>
+<button id="sidebar-toggle" class="text-white hover:text-primary transition-colors">
+<span class="material-symbols-outlined">menu</span>
+</button>
+</div>
+</header>
+<!-- Main Content Layout -->
+<div class="flex flex-1 overflow-hidden relative">
+<!-- Central Dashboard Area -->
+<main class="flex-1 overflow-y-auto relative bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]">
+<!-- Background Grid Overlay -->
+<div class="absolute inset-0 bg-grid-pattern bg-[length:40px_40px] opacity-[0.03] pointer-events-none z-0"></div>
+<div class="max-w-7xl mx-auto p-4 md:p-8 flex flex-col gap-8 relative z-10">
+<!-- Alert Banner -->
+<div class="w-full bg-surface-dark border border-l-4 border-[#2d3432] border-l-accent-cyan p-3 flex justify-between items-center shadow-lg backdrop-blur-md bg-opacity-80">
+<div class="flex items-center gap-3">
+<span class="material-symbols-outlined text-accent-cyan">notifications_active</span>
+<p class="text-sm md:text-base text-white"><span class="text-accent-cyan font-bold">SYSTEM ALERT:</span> New portfolio version deployed successfully. Integrity at 100%.</p>
+</div>
+<button class="text-text-muted hover:text-white"><span class="material-symbols-outlined">close</span></button>
+</div>
+<!-- Profile / Empire Header -->
+<div class="flex flex-col lg:flex-row gap-6">
+<!-- Avatar/Ruler Portrait -->
+<div class="shrink-0 relative group">
+<div class="w-48 h-64 md:w-56 md:h-72 bg-surface-dark border-2 border-primary relative overflow-hidden chamfered-top-right shadow-[0_0_20px_rgba(54,120,104,0.3)]">
+<div class="absolute inset-0 bg-cover bg-center transition-transform duration-700 group-hover:scale-110" data-alt="Portrait of the developer in a professional yet commanding pose" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD7rgkQ4ARyA3QeytucA3Wm-_jrUSiK4axa8_RtIA-CkL413m1iDPY9yyZFqD8-EppoYNjgVQpBtdSY6mQZEiF3kcRdLqhK14zwcEHkBCEB_GF2APOG5vyRn58Xv75uZjgZIP-9dYjgHOGNWaMJT16G9CNqczYhfxDtM6ykgwwVK-xZf9-pkrjJWHcrXEMa3l2JaPRA7ey0K2YYUvHLbpwsezJD2ricXZGa4nhlrW88w_A5EF0Eyv_jeSxzizb6mVQibT0AV0XL0bw');"></div>
+<div class="absolute inset-0 bg-primary/10 mix-blend-overlay"></div>
+<div class="absolute inset-0 scanlines opacity-30"></div>
+<!-- Level Badge -->
+<div class="absolute top-0 right-0 bg-primary/90 text-white text-xs font-bold px-3 py-1 backdrop-blur chamfered-bottom-left">
+                                LVL 5
+                            </div>
+<div class="absolute bottom-0 left-0 w-full bg-gradient-to-t from-black/90 to-transparent p-4 pt-10">
+<h3 class="text-white font-bold text-lg leading-none">COMMANDER_DEV</h3>
+<p class="text-accent-cyan text-xs font-mono mt-1">Full Stack Architect</p>
+</div>
+</div>
+</div>
+<!-- Empire Description -->
+<div class="flex-1 flex flex-col gap-4">
+<div class="bg-surface-dark/90 border border-[#2d3432] p-6 relative backdrop-blur-md rounded-tr-3xl">
+<!-- Decorative Corner -->
+<div class="absolute top-0 right-0 w-8 h-8 border-t-2 border-r-2 border-primary rounded-tr-3xl"></div>
+<div class="flex justify-between items-start mb-4">
+<div>
+<h2 class="text-3xl md:text-4xl font-bold text-white tracking-tight">UNITED FEDERATION OF CODE</h2>
+<div class="flex items-center gap-2 mt-2">
+<span class="px-2 py-0.5 bg-primary/20 text-primary text-xs border border-primary/30 rounded">DICTATORIAL</span>
+<span class="px-2 py-0.5 bg-accent-cyan/10 text-accent-cyan text-xs border border-accent-cyan/30 rounded">TECHNOCRACY</span>
+</div>
+</div>
+<div class="hidden md:flex flex-col items-end text-right">
+<span class="text-xs text-text-muted uppercase tracking-widest">Diplomatic Weight</span>
+<span class="text-xl font-bold text-accent-cyan">9,420</span>
+</div>
+</div>
+<p class="text-gray-300 text-sm md:text-base leading-relaxed max-w-3xl border-l-2 border-primary/30 pl-4">
+                                We are a technologically ascended civilization specializing in the construction of Dyson Spheres (Scalable Web Applications) and Gateway Networks (API Integrations). Our current agenda involves the rapid expansion of our knowledge base into artificial intelligence and decentralized systems. Resistance to clean code is futile.
+                            </p>
+<div class="mt-6 flex flex-wrap gap-3">
+<a href="pages/contacto.html?id=comms-hub" class="bg-primary hover:bg-[#2d6356] text-white px-6 py-2 rounded-sm font-bold text-sm tracking-wide uppercase transition-all flex items-center gap-2 sci-fi-border shadow-[0_0_10px_rgba(54,120,104,0.4)]">
+<span class="material-symbols-outlined text-lg">call</span>
+                                    Establish Comms
+                                </a>
+<button class="bg-transparent hover:bg-primary/10 text-white border border-[#2d3432] hover:border-accent-cyan px-6 py-2 rounded-sm font-bold text-sm tracking-wide uppercase transition-all flex items-center gap-2">
+<span class="material-symbols-outlined text-lg">map</span>
+                                    View Star Chart
+                                </button>
+</div>
+</div>
+<!-- Governing Ethics -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+<div class="bg-[#1E2A24] border border-[#2d3432] p-3 flex items-center gap-3 rounded-sm hover:border-primary/50 transition-colors group">
+<div class="p-2 bg-black/40 rounded border border-primary/20 group-hover:border-accent-cyan/50 text-accent-cyan">
+<span class="material-symbols-outlined">memory</span>
+</div>
+<div>
+<h4 class="text-white text-xs font-bold uppercase">Fanatic Materialist</h4>
+<p class="text-text-muted text-[10px]">Obsessed with optimization &amp; performance.</p>
+</div>
+</div>
+<div class="bg-[#1E2A24] border border-[#2d3432] p-3 flex items-center gap-3 rounded-sm hover:border-primary/50 transition-colors group">
+<div class="p-2 bg-black/40 rounded border border-primary/20 group-hover:border-accent-cyan/50 text-accent-cyan">
+<span class="material-symbols-outlined">public</span>
+</div>
+<div>
+<h4 class="text-white text-xs font-bold uppercase">Xenophile</h4>
+<p class="text-text-muted text-[10px]">Thrives in open source &amp; diverse teams.</p>
+</div>
+</div>
+<div class="bg-[#1E2A24] border border-[#2d3432] p-3 flex items-center gap-3 rounded-sm hover:border-primary/50 transition-colors group">
+<div class="p-2 bg-black/40 rounded border border-primary/20 group-hover:border-accent-cyan/50 text-accent-cyan">
+<span class="material-symbols-outlined">balance</span>
+</div>
+<div>
+<h4 class="text-white text-xs font-bold uppercase">Egalitarian</h4>
+<p class="text-text-muted text-[10px]">Accessible design for all sentient life.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Empire Stats / Metrics -->
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+<div class="bg-[#151E1A] p-4 rounded border border-[#2d3432] hover:border-primary transition-colors relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-1 opacity-20 group-hover:opacity-40 transition-opacity">
+<span class="material-symbols-outlined text-4xl">rocket_launch</span>
+</div>
+<p class="text-text-muted text-xs font-bold uppercase mb-1">Fleet Capacity</p>
+<p class="text-2xl text-white font-mono font-bold">12/20</p>
+<div class="w-full bg-gray-700 h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[60%]"></div>
+</div>
+<p class="text-[10px] text-primary mt-1">Active Projects</p>
+</div>
+<div class="bg-[#151E1A] p-4 rounded border border-[#2d3432] hover:border-primary transition-colors relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-1 opacity-20 group-hover:opacity-40 transition-opacity">
+<span class="material-symbols-outlined text-4xl">terminal</span>
+</div>
+<p class="text-text-muted text-xs font-bold uppercase mb-1">Empire Sprawl</p>
+<p class="text-2xl text-white font-mono font-bold">450k</p>
+<div class="w-full bg-gray-700 h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-accent-cyan h-full w-[85%]"></div>
+</div>
+<p class="text-[10px] text-accent-cyan mt-1">Lines of Code</p>
+</div>
+<div class="bg-[#151E1A] p-4 rounded border border-[#2d3432] hover:border-primary transition-colors relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-1 opacity-20 group-hover:opacity-40 transition-opacity">
+<span class="material-symbols-outlined text-4xl">verified_user</span>
+</div>
+<p class="text-text-muted text-xs font-bold uppercase mb-1">Stability</p>
+<p class="text-2xl text-white font-mono font-bold">100%</p>
+<div class="w-full bg-gray-700 h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-green-500 h-full w-full"></div>
+</div>
+<p class="text-[10px] text-green-500 mt-1">Uptime</p>
+</div>
+<div class="bg-[#151E1A] p-4 rounded border border-[#2d3432] hover:border-primary transition-colors relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-1 opacity-20 group-hover:opacity-40 transition-opacity">
+<span class="material-symbols-outlined text-4xl">handshake</span>
+</div>
+<p class="text-text-muted text-xs font-bold uppercase mb-1">Diplomatic Weight</p>
+<p class="text-2xl text-white font-mono font-bold">Top 1%</p>
+<div class="w-full bg-gray-700 h-1 mt-2 rounded-full overflow-hidden">
+<div class="bg-purple-500 h-full w-[99%]"></div>
+</div>
+<p class="text-[10px] text-purple-500 mt-1">GitHub Ranking</p>
+</div>
+</div>
+<!-- Featured Project (Planetary Survey) -->
+<div class="mt-4">
+<h3 class="text-text-muted text-sm font-bold uppercase mb-3 flex items-center gap-2">
+<span class="material-symbols-outlined text-base">travel_explore</span>
+                        Surveyed Worlds (Recent Projects)
+                    </h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<!-- Project Card 1 -->
+<a href="pages/visor_blog.html?id=nexus-marketplace" class="block group relative bg-[#1E2A24] border border-[#2d3432] overflow-hidden hover:border-primary transition-all duration-300">
+<div class="h-40 bg-cover bg-center opacity-60 group-hover:opacity-100 transition-opacity" data-alt="Cyberpunk city street representing a digital marketplace project" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCyQ5wAFii7VDS_1xFl3xW5y_t7glpWTTWYhBeZqIJoCLzg_win4p1ZiAdvAEUbr_2ZlqfZOb6Z5qqIo4JgG0jmbFSRczYTRGJabfk-yFFPMtnY0MQa6s4hlagg7cKFOxtc9GxFV3BkICKJTrATCTTRmAAGfSv6QiVRjguMNTWP7-S1-3Z4j7mqrhOhQ5IaFdf_h_SZ9mcXoeq7vlgzyLAoxSS7FEd9cNfL8xJauMAQLIcJsGVVIDqd2ROmuGCc9r-uQ7PImZ1I49M');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1E2A24] to-transparent"></div>
+<div class="relative p-4 -mt-12">
+<div class="flex justify-between items-end mb-2">
+<h4 class="text-white text-lg font-bold">NEXUS MARKETPLACE</h4>
+<span class="text-[10px] px-2 py-0.5 bg-primary/20 text-primary border border-primary/40 rounded">HABITABLE</span>
+</div>
+<p class="text-gray-400 text-xs mb-3">A full-stack e-commerce solution utilizing Next.js and GraphQL. Optimized for high-volume transactions.</p>
+<div class="flex gap-2">
+<span class="text-[10px] text-accent-cyan font-mono border border-[#2d3432] px-2 bg-black/30">REACT</span>
+<span class="text-[10px] text-accent-cyan font-mono border border-[#2d3432] px-2 bg-black/30">NODE</span>
+<span class="text-[10px] text-accent-cyan font-mono border border-[#2d3432] px-2 bg-black/30">STRIPE</span>
+</div>
+</div>
+</a>
+<!-- Project Card 2 -->
+<a href="pages/visor_blog.html?id=synthetic-mind" class="block group relative bg-[#1E2A24] border border-[#2d3432] overflow-hidden hover:border-primary transition-all duration-300">
+<div class="h-40 bg-cover bg-center opacity-60 group-hover:opacity-100 transition-opacity" data-alt="Abstract AI neural network visualization in dark blue" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBhRaxXR8JLZ-Ai9jZBpiKDLUi_QPiO-OtsT_kkk8NIkzMOEtf05LHQ-63WNlu-MRg5nBH6WR0RWA7-1uj7vtdcmuN3foBWC-GATJZy3xgGtDyaA-h6-PH2l6RvxEFOQv-C4oWuSexoIFxdGLNM1Rfvbz4smZtDX1aKklJDnLrUXrNt2pQyac7tx2B-Uhr0UUi01LePo8VTFGq3Kh1Ug3XPVTd2oNIXNX9eXDTs-BTSx8nQojkQuU6JpUemeqZbjDY59VBFiZrKp4A');"></div>
+<div class="absolute inset-0 bg-gradient-to-t from-[#1E2A24] to-transparent"></div>
+<div class="relative p-4 -mt-12">
+<div class="flex justify-between items-end mb-2">
+<h4 class="text-white text-lg font-bold">SYNTHETIC MIND AI</h4>
+<span class="text-[10px] px-2 py-0.5 bg-accent-red/20 text-accent-red border border-accent-red/40 rounded">DANGEROUS</span>
+</div>
+<p class="text-gray-400 text-xs mb-3">Custom LLM integration for automated code review and documentation generation.</p>
+<div class="flex gap-2">
+<span class="text-[10px] text-accent-cyan font-mono border border-[#2d3432] px-2 bg-black/30">PYTHON</span>
+<span class="text-[10px] text-accent-cyan font-mono border border-[#2d3432] px-2 bg-black/30">PYTORCH</span>
+<span class="text-[10px] text-accent-cyan font-mono border border-[#2d3432] px-2 bg-black/30">DOCKER</span>
+</div>
+</div>
+</a>
+</div>
+</div>
+</div>
+</main>
+<!-- The Outliner (Right Sidebar) -->
+<aside id="outliner-sidebar" class="hidden xl:flex w-80 flex-col border-l border-[#2d3432] bg-[#0c100e]/95 backdrop-blur-md z-10 shadow-2xl">
+<div class="p-3 border-b border-[#2d3432] bg-[#131615]">
+<h3 class="text-xs font-bold text-text-muted tracking-widest uppercase flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">list</span>
+                    OUTLINER
+                </h3>
+</div>
+<div class="flex-1 overflow-y-auto p-3 flex flex-col gap-4 custom-scrollbar">
+<!-- Sectors -->
+<div>
+<div data-section-toggle class="flex items-center justify-between text-primary mb-2 px-1 cursor-pointer hover:text-white transition-colors">
+<span class="text-xs font-bold uppercase tracking-wider">Sectors (2)</span>
+<span class="material-symbols-outlined text-sm">expand_less</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="bg-[#1E2A24] p-2 rounded-sm border border-transparent hover:border-primary/50 cursor-pointer group">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-accent-cyan text-sm">language</span>
+<span class="text-sm font-medium text-gray-200 group-hover:text-white">Web Core</span>
+</div>
+<span class="text-[10px] text-primary">STABLE</span>
+</div>
+<div class="pl-6 mt-1 flex gap-2">
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+<span class="w-2 h-2 rounded-full bg-green-500"></span>
+</div>
+</div>
+<div class="bg-[#1E2A24] p-2 rounded-sm border border-transparent hover:border-primary/50 cursor-pointer group">
+<div class="flex justify-between items-center">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-purple-400 text-sm">smartphone</span>
+<span class="text-sm font-medium text-gray-200 group-hover:text-white">Mobile Sector</span>
+</div>
+<span class="text-[10px] text-yellow-500">DEVELOPING</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Shipyards (Projects in Progress) -->
+<div>
+<div data-section-toggle class="flex items-center justify-between text-orange-400 mb-2 px-1 cursor-pointer hover:text-white transition-colors">
+<span class="text-xs font-bold uppercase tracking-wider">Shipyards (1)</span>
+<span class="material-symbols-outlined text-sm">expand_less</span>
+</div>
+<div class="bg-[#1E2A24] p-2 rounded-sm border border-transparent hover:border-orange-400/50 cursor-pointer">
+<div class="flex justify-between items-center mb-1">
+<span class="text-sm font-medium text-white">Project: Dashboard V2</span>
+</div>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-orange-400 text-xs animate-spin">settings</span>
+<div class="flex-1 h-1.5 bg-black rounded-full overflow-hidden">
+<div class="h-full bg-orange-400 w-[75%]"></div>
+</div>
+<span class="text-[10px] text-gray-400">75%</span>
+</div>
+<p class="text-[10px] text-gray-500 mt-1 pl-5">Upgrading UI libraries...</p>
+</div>
+</div>
+<!-- Science Ships (Learning) -->
+<div>
+<div data-section-toggle class="flex items-center justify-between text-[#00D2D2] mb-2 px-1 cursor-pointer hover:text-white transition-colors">
+<span class="text-xs font-bold uppercase tracking-wider">Science Ships (3)</span>
+<span class="material-symbols-outlined text-sm">expand_less</span>
+</div>
+<div class="flex flex-col gap-1">
+<div class="bg-[#1E2A24] p-2 rounded-sm border border-transparent hover:border-[#00D2D2]/50 cursor-pointer flex items-center justify-between group">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#00D2D2] text-sm group-hover:animate-pulse">science</span>
+<div>
+<p class="text-xs text-gray-200">ISS Rustacean</p>
+<p class="text-[10px] text-[#00D2D2]">Surveying: Rust Lang</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-500 text-xs">arrow_forward</span>
+</div>
+<div class="bg-[#1E2A24] p-2 rounded-sm border border-transparent hover:border-[#00D2D2]/50 cursor-pointer flex items-center justify-between group">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[#00D2D2] text-sm group-hover:animate-pulse">biotech</span>
+<div>
+<p class="text-xs text-gray-200">ISS Neural Net</p>
+<p class="text-[10px] text-[#00D2D2]">Researching: LLMs</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-gray-500 text-xs">arrow_forward</span>
+</div>
+</div>
+</div>
+<!-- Factions (Community) -->
+<div>
+<div data-section-toggle class="flex items-center justify-between text-yellow-500 mb-2 px-1 cursor-pointer hover:text-white transition-colors">
+<span class="text-xs font-bold uppercase tracking-wider">Factions (2)</span>
+<span class="material-symbols-outlined text-sm">expand_less</span>
+</div>
+<div class="bg-[#1E2A24] p-2 rounded-sm border border-transparent hover:border-yellow-500/50 cursor-pointer">
+<div class="flex justify-between items-center mb-1">
+<span class="text-xs font-medium text-white">Open Source Guild</span>
+<span class="text-[10px] text-green-500">SUPPORTIVE</span>
+</div>
+<p class="text-[10px] text-gray-400">Approval: 85%</p>
+</div>
+</div>
+</div>
+<!-- Music Player / Footer of Sidebar -->
+<div class="p-3 border-t border-[#2d3432] bg-[#131615]">
+<div class="flex items-center gap-3">
+<div class="size-8 bg-primary/20 rounded flex items-center justify-center text-primary animate-pulse">
+<span class="material-symbols-outlined text-sm">music_note</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<p class="text-xs text-white truncate">Deep Space Travels</p>
+<p class="text-[10px] text-gray-500 truncate">Andreas Waldetoft</p>
+</div>
+<div class="flex gap-1 text-gray-400">
+<button class="hover:text-white"><span class="material-symbols-outlined text-sm">skip_previous</span></button>
+<button class="hover:text-white"><span class="material-symbols-outlined text-sm">pause</span></button>
+<button class="hover:text-white"><span class="material-symbols-outlined text-sm">skip_next</span></button>
+</div>
+</div>
+</div>
+</aside>
+</div>
+<nav class="h-16 bg-[#131615] border-t border-[#2d3432] relative z-30 flex items-center justify-between px-6 shadow-[0_-5px_15px_rgba(0,0,0,0.3)] shrink-0">
+<div class="flex items-center gap-4 h-full py-3">
+<a href="index.html" class="group px-4 h-full flex items-center justify-center gap-2 nav-btn-active rounded-sm transition-all min-w-[120px]">
+<span class="material-symbols-outlined text-white text-sm">rocket_launch</span>
+<span class="text-white text-xs font-bold uppercase tracking-widest">Inicio</span>
+</a>
+<a href="pages/system_exploration.html" class="group px-4 h-full flex items-center justify-center gap-2 nav-btn-inactive rounded-sm transition-all min-w-[120px]">
+<span class="material-symbols-outlined text-[#8FA39D] text-sm group-hover:text-white">grid_view</span>
+<span class="text-[#8FA39D] text-xs font-bold uppercase tracking-widest group-hover:text-white">Projects</span>
+</a>
+<a href="pages/technology_traditions.html" class="group px-4 h-full flex items-center justify-center gap-2 nav-btn-inactive rounded-sm transition-all min-w-[120px]">
+<span class="material-symbols-outlined text-[#8FA39D] text-sm group-hover:text-white">science</span>
+<span class="text-[#8FA39D] text-xs font-bold uppercase tracking-widest group-hover:text-white">Tech Tree</span>
+</a>
+</div>
+<button class="group px-4 py-2 border border-[#2d3432] flex items-center justify-center gap-2 bg-[#1B2923]/50 hover:bg-[#1E2A24] hover:border-[#C23829] transition-all rounded-sm">
+<span class="material-symbols-outlined text-accent-red text-sm">power_settings_new</span>
+<span class="text-[#8FA39D] text-xs font-bold uppercase tracking-widest group-hover:text-white">Log Out</span>
+</button>
+</nav>
+<script src="js/sidebar.js"></script>
+</body></html>

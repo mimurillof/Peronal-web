@@ -1,0 +1,69 @@
+[
+  {
+    "id": "comms-hub",
+    "page_title": "Galactic Communications Hub",
+    "header": {
+      "title": "COMMUNICATIONS HUB",
+      "sector": "SECTOR: CONTACT",
+      "status": "STATUS: OPEN FREQUENCIES",
+      "date": "2294.11.05"
+    },
+    "main": {
+      "title": "Transmission Uplink",
+      "subtitle": "Secure channel established. Ready for data packet transmission.",
+      "signal": "Signal Strength: 100%"
+    },
+    "form": {
+      "module_label": "Module 01",
+      "title": "Diplomatic Channels",
+      "name_label": "Entity Identifier (Name)",
+      "name_placeholder": "ENTER IDENTIFIER...",
+      "email_label": "Subspace Frequency (Email)",
+      "email_placeholder": "ENTER FREQUENCY...",
+      "subject_label": "Transmission Topic",
+      "subject_options": [
+        "Diplomatic Inquiry",
+        "Research Collaboration",
+        "Trade Deal Proposal",
+        "Declaration of Friendship"
+      ],
+      "message_label": "Encrypted Message Packet",
+      "message_placeholder": "INPUT MESSAGE DATA...",
+      "encryption": "ENCRYPTION: AES-256",
+      "submit_label": "Transmit Message"
+    },
+    "dossier": {
+      "module_label": "Module 02",
+      "title": "Commander Dossier",
+      "headline": "FULL RESUME DATA",
+      "classification": "CLASSIFICATION: PUBLIC ACCESS",
+      "download_label": "Download .PDF",
+      "download_href": "#"
+    },
+    "map": {
+      "module_label": "Module 03",
+      "target_label": "Target Sector",
+      "target_value": "SAN FRANCISCO, EARTH",
+      "coords": "COORDS: 37.77N, 122.41W",
+      "zoom": "ZOOM: 12X",
+      "mode": "MODE: SAT-VIEW"
+    },
+    "social": {
+      "title": "Social Frequencies",
+      "items": [
+        {
+          "name": "LinkedIn",
+          "href": "#"
+        },
+        {
+          "name": "GitHub",
+          "href": "#"
+        },
+        {
+          "name": "Kaggle",
+          "href": "#"
+        }
+      ]
+    }
+  }
+]

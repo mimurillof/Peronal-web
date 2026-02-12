@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Contact // Loading...</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#367869",
+                        "primary-hover": "#4a9e8a",
+                        "accent-red": "#C23829",
+                        "accent-cyan": "#00D2D2",
+                        "surface-dark": "#0D1210",
+                        "surface-mid": "#151E1A",
+                        "surface-light": "#1E2A24",
+                        "surface-lighter": "#1B2923",
+                        "text-muted": "#8FA39D",
+                    },
+                    fontFamily: {
+                        "display": ["Space Grotesk", "sans-serif"],
+                        "mono": ["Space Grotesk", "monospace"], 
+                    },
+                    backgroundImage: {
+                        'grid-pattern': "linear-gradient(to right, #3678691a 1px, transparent 1px), linear-gradient(to bottom, #3678691a 1px, transparent 1px)",
+                        'hex-pattern': "url(\"data:image/svg+xml,%3Csvg width='24' height='40' viewBox='0 0 24 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M0 40c5.523 0 10-4.477 10-10V10c0-5.523 4.477-10 10-10H0v40z' fill='%23367869' fill-opacity='0.05' fill-rule='evenodd'/%3E%3C/svg%3E\")",
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0D1210; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #367869; 
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #4a9e8a; 
+        }
+        .scanline {
+            background: linear-gradient(to bottom, rgba(255,255,255,0), rgba(255,255,255,0) 50%, rgba(0,0,0,0.2) 50%, rgba(0,0,0,0.2));
+            background-size: 100% 4px;
+        }
+        .tech-border {
+            position: relative;
+            border: 1px solid #2d453d;
+            box-shadow: 0 0 10px rgba(0,0,0,0.5);
+        }
+        .tech-border::before {
+            content: '';
+            position: absolute;
+            top: -1px; left: -1px;
+            width: 10px; height: 10px;
+            border-top: 2px solid #367869;
+            border-left: 2px solid #367869;
+            z-index: 10;
+        }
+        .tech-border::after {
+            content: '';
+            position: absolute;
+            bottom: -1px; right: -1px;
+            width: 10px; height: 10px;
+            border-bottom: 2px solid #367869;
+            border-right: 2px solid #367869;
+            z-index: 10;
+        }
+        .chamfer-tr {
+            clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 20px, 100% 100%, 0 100%);
+        }
+        .chamfer-bl {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 20px 100%, 0 calc(100% - 20px));
+        }
+        .nav-btn-active {
+            background-color: transparent;
+            border: 1px solid #367869;
+            box-shadow: inset 0 0 10px rgba(54, 120, 105, 0.2);
+            position: relative;
+        }
+        .nav-btn-active::before {
+            content: '';
+            position: absolute;
+            left: 0; top: 0; bottom: 0;
+            width: 3px;
+            background-color: #367869;
+            box-shadow: 0 0 8px #367869;
+        }
+        .nav-btn-inactive {
+            background-color: #151E1A;
+            border: 1px solid #2d453d;
+            opacity: 0.7;
+        }
+        .nav-btn-inactive:hover {
+            background-color: #1E2A24;
+            opacity: 1;
+            border-color: #367869;
+        }
+        .input-tech {
+            background-color: #0D1210;
+            border: 1px solid #2d453d;
+            color: #8FA39D;
+            transition: all 0.3s ease;
+        }
+        .input-tech:focus {
+            border-color: #367869;
+            box-shadow: 0 0 10px rgba(54, 120, 105, 0.2);
+            outline: none;
+            color: white;
+        }
+        .hex-icon {
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+        }
+        .outliner-item {
+            border-left: 2px solid transparent;
+            transition: all 0.2s;
+        }
+        .outliner-item:hover {
+            border-left-color: #367869;
+            background: linear-gradient(90deg, rgba(54,120,105,0.1) 0%, transparent 100%);
+        }
+    </style>
+</head>
+<body class="bg-surface-dark text-white font-display overflow-hidden min-h-screen flex flex-col relative">
+<div class="fixed inset-0 z-0 pointer-events-none bg-grid-pattern bg-[length:40px_40px] opacity-20"></div>
+<div class="fixed inset-0 z-0 pointer-events-none bg-gradient-to-b from-surface-dark via-transparent to-surface-dark"></div>
+<div class="relative z-10 flex flex-col h-screen overflow-hidden">
+<header class="flex-none h-16 border-b border-[#2d453d] bg-surface-mid/90 backdrop-blur-sm px-6 flex items-center justify-between shadow-lg z-20">
+<div class="flex items-center gap-6">
+<div class="size-10 flex items-center justify-center border border-[#367869] bg-surface-dark relative">
+<span class="material-symbols-outlined text-[#367869]">satellite_alt</span>
+<div class="absolute -top-1 -right-1 size-2 bg-[#367869]"></div>
+</div>
+<div class="flex flex-col">
+<h1 id="contact-header-title" class="text-xl font-bold tracking-[0.1em] text-white leading-none">COMMUNICATIONS HUB</h1>
+<div class="flex items-center gap-2 text-xs text-primary font-mono mt-1">
+<span class="material-symbols-outlined text-[14px]">public</span>
+<span id="contact-header-sector">SECTOR: CONTACT</span>
+<span class="text-text-muted">///</span>
+<span id="contact-header-status">STATUS: OPEN FREQUENCIES</span>
+</div>
+</div>
+</div>
+<div class="hidden md:flex items-center gap-4 bg-surface-dark border border-[#2d453d] px-4 py-1 rounded-sm">
+<span class="text-xs text-text-muted uppercase tracking-widest">Galactic Date</span>
+<span id="contact-header-date" class="text-primary font-mono font-bold">2294.11.05</span>
+<span class="material-symbols-outlined text-accent-red animate-pulse text-sm">sensors</span>
+</div>
+<div class="flex gap-2">
+<button class="bg-surface-dark hover:bg-surface-light border border-[#2d453d] text-text-muted hover:text-white px-3 py-1.5 text-sm font-bold uppercase tracking-wider transition-colors">
+                    Log
+                </button>
+<button class="bg-primary/20 hover:bg-primary/40 border border-primary text-primary hover:text-white px-3 py-1.5 text-sm font-bold uppercase tracking-wider transition-colors flex items-center gap-2">
+<span class="material-symbols-outlined text-sm">settings</span>
+                    Config
+                </button>
+</div>
+</header>
+<div class="flex flex-1 overflow-hidden relative">
+<aside class="hidden xl:flex flex-col w-64 border-r border-[#2d453d] bg-surface-mid/80 backdrop-blur-sm overflow-y-auto z-10">
+<div class="p-3 border-b border-[#2d453d] bg-surface-lighter flex justify-between items-center">
+<span class="text-xs font-bold text-primary tracking-widest uppercase">Outliner</span>
+<span class="material-symbols-outlined text-xs text-[#5c6e68]">segment</span>
+</div>
+<div class="flex-1 p-2 space-y-1">
+<div class="text-[10px] text-[#5c6e68] uppercase font-bold px-2 py-1 mt-2">Active Channels</div>
+<div class="outliner-item p-2 cursor-pointer flex items-center justify-between group">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-primary animate-pulse"></span>
+<span class="text-xs text-[#8FA39D] group-hover:text-white font-mono">Diplomacy</span>
+</div>
+<span class="text-[10px] text-[#5c6e68]">IDLE</span>
+</div>
+<div class="outliner-item p-2 cursor-pointer flex items-center justify-between group">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-[#61DAFB]"></span>
+<span class="text-xs text-[#8FA39D] group-hover:text-white font-mono">React Net</span>
+</div>
+<span class="text-[10px] text-[#5c6e68]">98%</span>
+</div>
+<div class="outliner-item p-2 cursor-pointer flex items-center justify-between group">
+<div class="flex items-center gap-2">
+<span class="size-2 rounded-full bg-accent-cyan"></span>
+<span class="text-xs text-[#8FA39D] group-hover:text-white font-mono">Cybernetics</span>
+</div>
+<span class="text-[10px] text-[#5c6e68]">OFF</span>
+</div>
+<div class="text-[10px] text-[#5c6e68] uppercase font-bold px-2 py-1 mt-4">Sector Info</div>
+<div class="outliner-item p-2 flex items-center justify-between">
+<span class="text-xs text-[#8FA39D] font-mono">Coordinates</span>
+<span class="text-xs text-primary font-mono">44.92.11</span>
+</div>
+<div class="outliner-item p-2 flex items-center justify-between">
+<span class="text-xs text-[#8FA39D] font-mono">System</span>
+<span class="text-xs text-white font-mono">Sol III</span>
+</div>
+</div>
+</aside>
+<main class="flex-1 overflow-y-auto p-4 md:p-8 relative">
+<div class="mb-8 flex items-end justify-between border-b border-[#2d453d] pb-4">
+<div>
+<h2 id="contact-main-title" class="text-3xl font-bold text-white uppercase tracking-wider mb-1">Transmission Uplink</h2>
+<p id="contact-main-subtitle" class="text-sm text-text-muted font-mono">Secure channel established. Ready for data packet transmission.</p>
+</div>
+<div class="hidden md:flex items-center gap-2">
+<span class="size-3 bg-primary rounded-full animate-ping absolute opacity-20"></span>
+<span class="size-2 bg-primary rounded-full relative"></span>
+<span id="contact-main-signal" class="text-xs font-bold text-primary tracking-widest uppercase">Signal Strength: 100%</span>
+</div>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6 h-full pb-20">
+<div class="lg:col-span-7 xl:col-span-8 flex flex-col gap-6">
+<div class="tech-border bg-surface-lighter/80 p-6 md:p-8 relative overflow-hidden chamfer-tr h-full">
+<div class="absolute top-0 right-0 p-2 bg-[#2d453d]/30 border-l border-b border-[#2d453d]">
+<span id="contact-form-module-label" class="text-[10px] font-mono text-primary font-bold uppercase">Module 01</span>
+</div>
+<h3 class="flex items-center gap-3 text-lg font-bold text-white uppercase tracking-widest mb-6 border-b border-[#2d453d] pb-2">
+<span class="material-symbols-outlined text-primary">forum</span>
+<span id="contact-form-title">Diplomatic Channels</span>
+                            </h3>
+<form class="space-y-6">
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+<div class="space-y-2">
+<label id="contact-form-name-label" class="text-xs font-bold text-text-muted uppercase tracking-wider block" for="name">Entity Identifier (Name)</label>
+<input class="w-full p-3 input-tech font-mono text-sm" id="name" placeholder="ENTER IDENTIFIER..." type="text"/>
+</div>
+<div class="space-y-2">
+<label id="contact-form-email-label" class="text-xs font-bold text-text-muted uppercase tracking-wider block" for="email">Subspace Frequency (Email)</label>
+<input class="w-full p-3 input-tech font-mono text-sm" id="email" placeholder="ENTER FREQUENCY..." type="email"/>
+</div>
+</div>
+<div class="space-y-2">
+<label id="contact-form-subject-label" class="text-xs font-bold text-text-muted uppercase tracking-wider block" for="subject">Transmission Topic</label>
+<select class="w-full p-3 input-tech font-mono text-sm bg-[#0D1210]" id="subject">
+<option>Diplomatic Inquiry</option>
+<option>Research Collaboration</option>
+<option>Trade Deal Proposal</option>
+<option>Declaration of Friendship</option>
+</select>
+</div>
+<div class="space-y-2 flex-1">
+<label id="contact-form-message-label" class="text-xs font-bold text-text-muted uppercase tracking-wider block" for="message">Encrypted Message Packet</label>
+<div class="relative">
+<textarea class="w-full p-3 input-tech font-mono text-sm resize-none" id="message" placeholder="INPUT MESSAGE DATA..." rows="6"></textarea>
+<div id="contact-form-encryption" class="absolute bottom-2 right-2 text-[10px] text-[#2d453d]">ENCRYPTION: AES-256</div>
+</div>
+</div>
+<div class="pt-4 flex justify-end">
+<button class="group relative bg-primary/20 hover:bg-primary border border-primary text-primary hover:text-white px-8 py-3 text-sm font-bold uppercase tracking-[0.2em] transition-all overflow-hidden" type="button">
+<div class="absolute inset-0 bg-[url('https://grainy-gradients.vercel.app/noise.svg')] opacity-20"></div>
+<span class="relative z-10 flex items-center gap-3">
+<span id="contact-form-submit-label">Transmit Message</span>
+                                            <span class="material-symbols-outlined text-lg group-hover:animate-ping">send</span>
+</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<div class="lg:col-span-5 xl:col-span-4 flex flex-col gap-6">
+<div class="tech-border bg-surface-lighter p-6 relative overflow-hidden group hover:border-primary transition-colors">
+<div class="absolute top-0 right-0 p-2 bg-[#2d453d]/30 border-l border-b border-[#2d453d]">
+<span id="contact-dossier-module-label" class="text-[10px] font-mono text-primary font-bold uppercase">Module 02</span>
+</div>
+<h3 class="flex items-center gap-3 text-sm font-bold text-text-muted uppercase tracking-widest mb-4">
+<span class="material-symbols-outlined text-[#5c6e68]">description</span>
+<span id="contact-dossier-title">Commander Dossier</span>
+                            </h3>
+<div class="flex items-center gap-4">
+<div class="size-16 bg-[#0D1210] border border-[#2d453d] flex items-center justify-center relative overflow-hidden group-hover:border-primary transition-colors">
+<div class="absolute inset-0 bg-grid-pattern opacity-30"></div>
+<span class="material-symbols-outlined text-3xl text-primary relative z-10">badge</span>
+</div>
+<div class="flex-1">
+<div id="contact-dossier-headline" class="text-white font-bold text-lg leading-tight mb-1">FULL RESUME DATA</div>
+<div id="contact-dossier-classification" class="text-xs text-[#5c6e68] mb-3 font-mono">CLASSIFICATION: PUBLIC ACCESS</div>
+<a id="contact-dossier-download-link" href="#" class="text-xs bg-[#2d453d] hover:bg-primary text-white px-3 py-1.5 uppercase tracking-wider flex items-center gap-2 transition-colors w-fit">
+<span class="material-symbols-outlined text-xs">download</span>
+<span id="contact-dossier-download-label">Download .PDF</span>
+</a>
+</div>
+</div>
+</div>
+<div class="tech-border bg-surface-lighter p-1 relative overflow-hidden flex-1 min-h-[250px] flex flex-col">
+<div class="absolute top-0 right-0 z-20 p-2 bg-[#1B2923] border-l border-b border-[#2d453d]">
+<span id="contact-map-module-label" class="text-[10px] font-mono text-primary font-bold uppercase">Module 03</span>
+</div>
+<div class="relative flex-1 bg-[#0D1210] border border-[#2d453d] m-1 overflow-hidden">
+<div class="absolute inset-0 bg-[url('https://upload.wikimedia.org/wikipedia/commons/e/ec/World_map_blank_without_borders.svg')] bg-cover bg-center opacity-10 grayscale invert"></div>
+<div class="absolute inset-0 bg-[radial-gradient(circle_at_center,_var(--tw-gradient-stops))] from-primary/10 via-transparent to-transparent"></div>
+<div class="absolute inset-0 bg-grid-pattern opacity-10"></div>
+<div class="absolute inset-0 p-4 flex flex-col justify-between z-10">
+<div class="flex justify-between items-start">
+<div class="bg-[#1B2923]/90 backdrop-blur border border-primary/50 p-2">
+<div id="contact-map-target-label" class="text-[10px] text-primary uppercase font-bold tracking-widest">Target Sector</div>
+<div id="contact-map-target-value" class="text-white font-mono text-sm">SAN FRANCISCO, EARTH</div>
+</div>
+</div>
+<div class="self-center relative">
+<div class="size-24 rounded-full border border-primary/30 flex items-center justify-center animate-[spin_10s_linear_infinite]">
+<div class="size-16 rounded-full border border-dashed border-primary/60"></div>
+</div>
+<div class="absolute inset-0 flex items-center justify-center">
+<div class="size-2 bg-accent-red rounded-full animate-ping"></div>
+</div>
+<span id="contact-map-coords" class="absolute -bottom-8 left-1/2 -translate-x-1/2 text-[10px] text-primary font-mono whitespace-nowrap">COORDS: 37.77N, 122.41W</span>
+</div>
+<div class="flex justify-between items-end text-[10px] font-mono text-[#5c6e68]">
+<span id="contact-map-zoom">ZOOM: 12X</span>
+<span id="contact-map-mode">MODE: SAT-VIEW</span>
+</div>
+</div>
+<div class="absolute top-2 left-2 size-4 border-t border-l border-primary/50"></div>
+<div class="absolute bottom-2 right-2 size-4 border-b border-r border-primary/50"></div>
+</div>
+<div class="p-4 bg-surface-lighter z-10">
+<h3 id="contact-social-title" class="text-xs font-bold text-text-muted uppercase tracking-widest mb-3 border-b border-[#2d453d] pb-1">Social Frequencies</h3>
+<div class="flex justify-between gap-2">
+<a id="contact-social-1-link" class="flex-1 bg-[#0D1210] border border-[#2d453d] hover:border-primary p-2 flex flex-col items-center justify-center gap-1 group transition-colors" href="#">
+<div class="hex-icon size-8 bg-[#2d453d] group-hover:bg-[#0077b5] flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-white text-sm">work</span>
+</div>
+<span id="contact-social-1-name" class="text-[10px] text-[#5c6e68] group-hover:text-white uppercase font-bold">LinkedIn</span>
+</a>
+<a id="contact-social-2-link" class="flex-1 bg-[#0D1210] border border-[#2d453d] hover:border-primary p-2 flex flex-col items-center justify-center gap-1 group transition-colors" href="#">
+<div class="hex-icon size-8 bg-[#2d453d] group-hover:bg-[#333] flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-white text-sm">code</span>
+</div>
+<span id="contact-social-2-name" class="text-[10px] text-[#5c6e68] group-hover:text-white uppercase font-bold">GitHub</span>
+</a>
+<a id="contact-social-3-link" class="flex-1 bg-[#0D1210] border border-[#2d453d] hover:border-primary p-2 flex flex-col items-center justify-center gap-1 group transition-colors" href="#">
+<div class="hex-icon size-8 bg-[#2d453d] group-hover:bg-[#20BEFF] flex items-center justify-center transition-colors">
+<span class="material-symbols-outlined text-white text-sm">data_object</span>
+</div>
+<span id="contact-social-3-name" class="text-[10px] text-[#5c6e68] group-hover:text-white uppercase font-bold">Kaggle</span>
+</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<nav class="h-16 bg-surface-mid border-t border-[#2d453d] relative z-30 flex items-center justify-between px-6 shadow-[0_-5px_15px_rgba(0,0,0,0.3)]">
+<div class="flex items-center gap-4 h-full py-3">
+<a href="../index.html" class="group px-4 h-full flex items-center justify-center gap-2 nav-btn-inactive rounded-sm transition-all min-w-[120px]">
+<span class="material-symbols-outlined text-[#8FA39D] text-sm group-hover:text-white">rocket_launch</span>
+<span class="text-[#8FA39D] text-xs font-bold uppercase tracking-widest group-hover:text-white">Inicio</span>
+</a>
+<a href="system_exploration.html" class="group px-4 h-full flex items-center justify-center gap-2 nav-btn-inactive rounded-sm transition-all min-w-[120px]">
+<span class="material-symbols-outlined text-[#8FA39D] text-sm group-hover:text-white">grid_view</span>
+<span class="text-[#8FA39D] text-xs font-bold uppercase tracking-widest group-hover:text-white">Projects</span>
+</a>
+<a href="technology_traditions.html" class="group px-4 h-full flex items-center justify-center gap-2 nav-btn-inactive rounded-sm transition-all min-w-[120px]">
+<span class="material-symbols-outlined text-[#8FA39D] text-sm group-hover:text-white">science</span>
+<span class="text-[#8FA39D] text-xs font-bold uppercase tracking-widest group-hover:text-white">Tech Tree</span>
+</a>
+</div>
+<button class="group px-4 py-2 border border-primary flex items-center justify-center gap-2 bg-primary/10 hover:bg-primary hover:text-white transition-all rounded-sm shadow-[0_0_10px_rgba(54,120,105,0.3)]">
+<span class="material-symbols-outlined text-primary group-hover:text-white text-sm">perm_phone_msg</span>
+<span class="text-primary text-xs font-bold uppercase tracking-widest group-hover:text-white">Contact Active</span>
+</button>
+</nav>
+</div>
+
+<script src="../js/contact-renderer.js"></script>
+
+</body></html>

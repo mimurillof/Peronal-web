@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://example.com/index.html</loc>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://example.com/pages/system_exploration.html</loc>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://example.com/pages/technology_traditions.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://example.com/pages/omni_dashboard.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://example.com/pages/visor_blog.html</loc>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://example.com/pages/contacto.html</loc>
+    <priority>0.8</priority>
+  </url>
+</urlset>

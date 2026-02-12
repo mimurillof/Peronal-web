@@ -1,0 +1,97 @@
+[
+  {
+    "id": "omni-dashboard",
+    "page_title": "OMNI-DASHBOARD // Project Detail",
+    "back_link": {
+      "href": "system_exploration.html",
+      "label": "Return to Projects"
+    },
+    "header": {
+      "title": "Omni-Dashboard",
+      "system_id": "OMNI_V2.0",
+      "classification": "ADMIN_INTERFACE",
+      "secure_level": "ALPHA",
+      "secure_level_class": "text-alert"
+    },
+    "hero": {
+      "image_url": "https://lh3.googleusercontent.com/aida-public/AB6AXuCazQcg9xalhnWrR0oe6j0TPDQ9tddfMZkbirj0TYVgtTHf0_4jCreSg1fGpYHVnxf2B7IRJE-UO5cs5HxGCeKOd1m2VchmAyPKOJKrymDtl0mme-20QCa3ScXpzrOibE7t1x7OIwgBgdxmO8Rj-pibI2bfigzcad_NrR1-gz294rV2Y0635qtETmrX99VAH9rnXRQmZ7o6adnM-M7hFldlpUoauyNFzUvzjz5T3mkoBIwB1BbPbhkuRb6RU5YubfowmWf3q5QXDkg",
+      "image_alt": "Futuristic dashboard interface displaying star maps and data grids in teal and black"
+    },
+    "mission_abstract_html": "<strong class=\"text-primary\">OBJECTIVE:</strong> The Omni-Dashboard centralizes fleet command protocols into a single unified interface.<br/><br/><strong class=\"text-primary\">OPERATIONAL HISTORY:</strong> Developed over 3 cycles, this system replaces the legacy command line tools with a high-fidelity visual matrix. It aggregates real-time telemetry from distributed Node.js uplinks and visualizes them through a reactive core interface. The primary goal was to reduce cognitive load on command officers by 45% during high-stress orbital maneuvers.",
+    "resource_output": {
+      "efficiency_gain": {
+        "label": "Efficiency Gain",
+        "value": "+45%",
+        "bar_percent": 45
+      },
+      "latency": {
+        "label": "Latency",
+        "value": "<200ms",
+        "bar_percent": 85
+      },
+      "user_satisfaction": {
+        "label": "User Satisfaction",
+        "value": "98.2"
+      }
+    },
+    "tech_specs": {
+      "badge": "STACK_CONFIG_A1",
+      "items": [
+        {
+          "icon": "code_blocks",
+          "title": "React Core",
+          "subtitle": "v18.2.0"
+        },
+        {
+          "icon": "dns",
+          "title": "Node Uplink",
+          "subtitle": "Runtime"
+        },
+        {
+          "icon": "dataset",
+          "title": "Mongo Vault",
+          "subtitle": "NoSQL"
+        },
+        {
+          "icon": "deployed_code",
+          "title": "Docker Pods",
+          "subtitle": "Container"
+        }
+      ]
+    },
+    "performance_analytics": {
+      "bars": [
+        {
+          "label": "Cycle 1",
+          "value": 40,
+          "bar_type": "primary",
+          "hover_text": "40%"
+        },
+        {
+          "label": "Cycle 2",
+          "value": 65,
+          "bar_type": "primary",
+          "hover_text": "65%"
+        },
+        {
+          "label": "Cycle 3",
+          "value": 50,
+          "bar_type": "primary",
+          "hover_text": "50%"
+        },
+        {
+          "label": "Cycle 4",
+          "value": 85,
+          "bar_type": "primary",
+          "hover_text": "85%"
+        },
+        {
+          "label": "Bugs",
+          "value": 30,
+          "bar_type": "alert",
+          "hover_text": "ERR"
+        }
+      ]
+    }
+  }
+]
